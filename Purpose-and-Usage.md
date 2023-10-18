@@ -1,5 +1,36 @@
 # god-data npm package
-The purpose of this package is to share data between React components without having to pass around properties. Every time you update one of the hooks it updates all uses of the hook. To use this package, use the following command.
+The purpose of this package is to share data between React components without having to pass around properties. Every time you update one of the hooks it updates all uses of the hook. 
+
+
+```
+    import useGodData from 'god-data'
+
+    const ComponentA = () => {
+        const [data, setData] = useGodData({name: "Robert", type: "person"});
+
+        return <>{data['type]}</>
+    }
+
+    const ComponentB = () => {
+        const [data, setData] = useGodData();
+        useEffect(()=>{
+           setData({name: "Jesus", type: "God" });
+        },[]);
+
+        return <>Hi there {data['name']}</>;
+    }
+
+     return <><ComponentA /><ComponentB /></>;
+
+```
+
+The above will output <><>God</> <>Hi there Jesus</></>. The components share the references from the hook useGodData(). In this way, we are sharing one data reference between components. No matter where they are in the component tree each instance of useGodData() will share the same data. When one is updated all are.
+
+
+
+
+
+To use this package, use the following command.
 
 `npm install god-data`
 
