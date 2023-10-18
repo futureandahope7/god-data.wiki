@@ -6,13 +6,13 @@ The purpose of this package is to share data between React components without ha
     import useGodData from 'god-data'
 
     const ComponentA = () => {
-        const [data, setData] = useGodData({name: "Robert", type: "person"});
+        const [data, setData] = useGodData({name: "Robert", type: "person"}, 'living');
 
         return <>{data['type']}</>
     }
 
     const ComponentB = () => {
-        const [data, setData] = useGodData();
+        const [data, setData] = useGodData(undefined, 'living');
         useEffect(()=>{
            setData({name: "Jesus", type: "God" });
         },[]);
