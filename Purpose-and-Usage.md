@@ -109,9 +109,16 @@ Will delete a value from the stored data by key.
 To create a private data area, add a unique key as the second parameter. This enables you to hide data from other components. Private data sets are useful if you expect this component to be used by others in a project.
 
 ```
-    const [data, setData] = useGodData({name: "Robert", type: "person"}, 'people'); //creates a data area called people seperate from other data
-    const [data1, setData1] = useGodData(undefined, 'animals'); //creates a data area called animals seperate from other data
-    const [data2, setData2] = useGodData({name: "Fern", type: "plant"}, 'plants'); //creates a data area called plants seperate from other data
-    const [data3, setData3] = useGodData({name: "Fern", type: "plant"}); //uses the default data area
+    //creates a data area called people separate from other data
+    const [data, setData] = useGodData({name: "Robert", type: "person"}, 'people'); 
+    
+    //creates a data area called animals separate from other data but adds nothing to the store initially.
+    const [data1, setData1] = useGodData(undefined, 'animals'); 
+    
+    //creates a data area called plants separate from other data
+    const [data2, setData2] = useGodData({name: "Fern", type: "plant"}, 'plants'); 
+
+    //uses the default data area
+    const [data3, setData3] = useGodData({name: "Fern", type: "plant"}); 
 
 ```
