@@ -5,7 +5,8 @@ To use this package, use the following command.
 
 The usage is as follows:
 
-`import useGodData from 'god-data'
+`
+import useGodData from 'god-data'
 
 const AComponent = () => {
     const [data, setData, getDataByKey, updateDataByKey] = useGodData({name: 'Robert', age: 48});
