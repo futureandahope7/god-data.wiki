@@ -28,7 +28,7 @@ The above will output <><>God</> <>Hi there Jesus</></>. The components share th
 
 
 
-
+## Installation
 
 To use this package, use the following command.
 
