@@ -158,3 +158,30 @@ To create a private data area, add a unique key as the second parameter. This en
     const [data3, setData3] = useGodData({name: "Fern", type: "plant"}); 
 
 ```
+
+## Limitations and Know Issues
+
+The hook will not always return a new reference, e.g. in the case of updateAll call being used. This can result in watching functions (like useEffect with parameters) failing. The following code will fail to call the function doSomeOperationOnUpdate() even though the data variable will change state.
+
+```
+    const [data, setData, updateAll] = useGodData(new Test(), 'test');
+
+    useEffect(()=>{
+   
+       //does not cause state change. Local to object only.
+       data.set("name", someprop);
+
+       //push the change to all hooks
+       updateAll();
+   }, [someprop]);
+
+   useEffect(()=> {
+        doSomeOperationOnUpdate();
+   }, [data]);
+
+    const doSomeOperationOnUpdate = () => {
+        //do work
+    }
+
+}
+```
