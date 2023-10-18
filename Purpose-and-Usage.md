@@ -41,7 +41,7 @@ The usage is as follows:
     import useGodData from 'god-data'
     
     const AComponent = () => {
-        const [data, setData, updateAll, getDataByKey, updateDataByKey, deleteDataByKey] = useGodData({name: 'Robert', age: 48}, 'a-unique-key-to-protect-data');
+        const [data, setData, updateAll] = useGodData({name: 'Robert', age: 48}, 'a-unique-key-to-protect-data');
 
         useEffect(()=> {
         
@@ -118,27 +118,6 @@ const [data, setData, updateAll] = useGodData(new Test());
 
 ```
  
-### getDataByKey
-If the data is an object or array, will get the data by key.
-
-`return <>{getDataByKey("name")}</>`
-
-Or 
-
-`return <>{getDataByKey(0)}</>`
-
-
-### updateDataByKey
-
-Will update the data by the given key.
-
-`updateDataByKey("name", "Joyce")`
-
-### deleteDataByKey
-
-Will delete a value from the stored data by key.
-
-`deleteDataByKey("name")` 
 
 ## Private Data Sets
 
