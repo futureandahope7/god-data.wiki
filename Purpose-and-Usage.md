@@ -41,7 +41,7 @@ The usage is as follows:
     import useGodData from 'god-data'
     
     const AComponent = () => {
-        const [data, setData, getDataByKey, updateDataByKey, deleteDataByKey] = useGodData({name: 'Robert', age: 48}, 'a-unique-key-to-protect-data');
+        const [data, setData, updateAll, getDataByKey, updateDataByKey, deleteDataByKey] = useGodData({name: 'Robert', age: 48}, 'a-unique-key-to-protect-data');
 
         useEffect(()=> {
         
@@ -82,6 +82,41 @@ Sets the data in the hook to the data you provide as a parameter.
 ```
 
 Will return bible.
+
+### updateAll
+
+Force a refresh of all components after a non-updating call.
+
+```
+class Test {
+
+    item = {};
+
+    get = (i) =>{
+        return this.item[i];
+    }
+
+    set = (k, i) =>{
+        this.item[k] = i;
+    }
+}
+
+const Component = ({someprop}) =>
+
+const [data, setData, updateAll] = useGodData(new Test());
+
+    useEffect(()=>{
+   
+       //does not cause state change. Local to object only.
+       data.set("name", someprop);
+
+       //push the change to all hooks
+       updateAll();
+   }, [someprop]);
+
+}
+
+```
  
 ### getDataByKey
 If the data is an object or array, will get the data by key.
