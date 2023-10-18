@@ -70,9 +70,10 @@ Sets the data in the hook to the data you provide as a parameter.
 
 
 ```    
-    const mydata = ['bible', 'cooking book', 'workout guide']; 
+    const [data, setData] = useGodData();
     
     useEffect(()=>{
+        const mydata = ['bible', 'cooking book', 'workout guide']; 
         setData(mydata);
     }, []);
 
@@ -106,7 +107,7 @@ Will delete a value from the stored data by key.
 
 ## Private Data Sets
 
-To create a private data area, add a unique key as the second parameter. This enables you to hide data from other components. Private data sets are useful if you expect this component to be used by others in a project.
+To create a private data area, add a unique key as the second parameter. This enables you to hide data from other components. Private data sets are useful if you expect this component to be used by others in a project. Use a unique key that no one else is likely to use.
 
 ```
     //creates a data area called people separate from other data
