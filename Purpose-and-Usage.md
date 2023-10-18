@@ -41,7 +41,7 @@ The usage is as follows:
     import useGodData from 'god-data'
     
     const AComponent = () => {
-        const [data, setData, getDataByKey, updateDataByKey] = useGodData({name: 'Robert', age: 48});
+        const [data, setData, getDataByKey, updateDataByKey, deleteDataByKey] = useGodData({name: 'Robert', age: 48});
 
         useEffect(()=> {
         
@@ -97,5 +97,11 @@ Or
 Will update the data by the given key.
 
 `updateDataByKey("name", "Joyce")`
+
+### deleteDataByKey
+
+Will delete a value from the stored data by key.
+
+`deleteDataByKey("name")` 
 
 
