@@ -6,7 +6,8 @@ To use this package, use the following command.
 The usage is as follows:
 
 
-`import useGodData from 'god-data'
+`
+import useGodData from 'god-data'
 
 const AComponent = () => {
     const [data, setData, getDataByKey, updateDataByKey] = useGodData({name: 'Robert', age: 48});
@@ -22,7 +23,8 @@ const AComponent = () => {
 
     return <>{typeof data['name'] !== 'undefined' ? data['name] + ' ' + getDataByKey('age'): ''}</>;
     
-}`
+}
+`
 
 
 The above will return <>Allan 32</>
@@ -35,14 +37,16 @@ Returns the data you have stored.
 ### setData
 Sets the data you provide as a paramter.
 
-`const mydata = ['bible', 'cooking book', 'workout guide']; 
+`
+const mydata = ['bible', 'cooking book', 'workout guide']; 
 
 useEffect(()=>{
     setData(mydata);
 }, []);
 
 
-return <>{data[0]}</>`
+return <>{data[0]}</>
+`
 
 Will return bible.
  
