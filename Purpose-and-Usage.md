@@ -35,7 +35,7 @@ The above will return <>Allan 32</>
 Returns the data you have stored.
 
 ### setData
-Sets the data you provide as a paramter.
+Sets the data in the hook to the data you provide as a parameter.
 
 
 ```    
