@@ -104,4 +104,14 @@ Will delete a value from the stored data by key.
 
 `deleteDataByKey("name")` 
 
+## Private Data Sets
 
+To create a private data area, add a unique key as the second parameter. This enables you to hide data from other components.
+
+```
+    const [data, setData] = useGodData({name: "Robert", type: "person"}, 'people'); //creates a data area called people seperate from other data
+    const [data1, setData1] = useGodData(undefined, 'animals'); //creates a data area called animals seperate from other data
+    const [data2, setData2] = useGodData({name: "Fern", type: "plant"}, 'plants'); //creates a data area called plants seperate from other data
+    const [data3, setData3] = useGodData({name: "Fern", type: "plant"}); //uses the default data area
+
+```
