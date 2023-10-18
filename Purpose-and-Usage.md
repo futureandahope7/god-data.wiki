@@ -8,7 +8,7 @@ The purpose of this package is to share data between React components without ha
     const ComponentA = () => {
         const [data, setData] = useGodData({name: "Robert", type: "person"});
 
-        return <>{data['type]}</>
+        return <>{data['type']}</>
     }
 
     const ComponentB = () => {
