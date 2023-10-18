@@ -106,7 +106,7 @@ Will delete a value from the stored data by key.
 
 ## Private Data Sets
 
-To create a private data area, add a unique key as the second parameter. This enables you to hide data from other components.
+To create a private data area, add a unique key as the second parameter. This enables you to hide data from other components. Private data sets are useful if you expect this component to be used by others in a project.
 
 ```
     const [data, setData] = useGodData({name: "Robert", type: "person"}, 'people'); //creates a data area called people seperate from other data
