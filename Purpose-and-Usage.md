@@ -1,5 +1,5 @@
 # god-data npm package
-To use this package, use the following command.
+The purpose of this package is to share data between React components without having to pass around properties. Every time you update one of the hooks it updates all uses of the hook. To use this package, use the following command.
 
 `npm install god-data`
 
