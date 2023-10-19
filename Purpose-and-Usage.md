@@ -48,8 +48,6 @@ The usage is as follows:
             //replace all data in object
             setData({name: 'Allan', age: 46});
         
-            //replace data by key
-            updateDataByKey("age", 32);
         }, []);
 
         return <>{typeof data['name'] !== 'undefined' ? data['name] + ' ' + getDataByKey('age'): ''}</>;
@@ -58,7 +56,7 @@ The usage is as follows:
 ```
 
 
-The above will return <>Allan 32</>
+The above will return <>Allan 46</>
 
 ## Features
 
