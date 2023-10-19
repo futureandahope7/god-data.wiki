@@ -119,7 +119,7 @@ const [data, setData, updateAll] = useGodData(new Test(), 'test');
 
 ## Private Data Sets
 
-You really should create private data areas for this component's usage. To create a private data area, add a unique key as the second parameter. This enables you to hide data from other components. Private data sets are useful if you expect this component to be used by others in a project. Use a unique key that no one else is likely to use.
+You really should create private data areas for this component's usage, to link components and create a private data. To create a private data area, add a unique key as the second parameter. This enables you to hide data from other components, and link components together with the same name. Private data sets are useful if you expect this component to be used by others in a project, and enable you to specify which hooks in your code share data. Use a unique key that no one else is likely to use.
 
 ```
     //creates a data area called people separate from other data
