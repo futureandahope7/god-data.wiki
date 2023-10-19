@@ -70,7 +70,7 @@ Sets the data in the hook to the data you provide as a parameter.
 
 
 ```    
-    const [data, setData] = useGodData();
+    const [data, setData] = useGodData(undefined, 'books');
     
     useEffect(()=>{
         const mydata = ['bible', 'cooking book', 'workout guide']; 
@@ -103,7 +103,7 @@ class Test {
 
 const Component = ({someprop}) =>
 
-const [data, setData, updateAll] = useGodData(new Test());
+const [data, setData, updateAll] = useGodData(new Test(), 'test');
 
     useEffect(()=>{
    
@@ -121,7 +121,7 @@ const [data, setData, updateAll] = useGodData(new Test());
 
 ## Private Data Sets
 
-To create a private data area, add a unique key as the second parameter. This enables you to hide data from other components. Private data sets are useful if you expect this component to be used by others in a project. Use a unique key that no one else is likely to use.
+You really should create private data areas for this component's usage. To create a private data area, add a unique key as the second parameter. This enables you to hide data from other components. Private data sets are useful if you expect this component to be used by others in a project. Use a unique key that no one else is likely to use.
 
 ```
     //creates a data area called people separate from other data
@@ -137,6 +137,48 @@ To create a private data area, add a unique key as the second parameter. This en
     const [data3, setData3] = useGodData({name: "Fern", type: "plant"}); 
 
 ```
+
+Unlike Reacts useState, useGodData does not create a new private variable on each call of the function. You must specify which useGodData's are connected by using a unique id.
+
+The following will cause errors. Because both storage locations share the same data variable (private data area).
+```
+const [data1, setData1] = useGodData({name: "Fern", type: "plant"});
+const [data2, setData2] = useGodData({name: "Cactus", type: "plant"});
+```
+You really should give each it's data area:
+```
+const [data1, setData1] = useGodData({name: "Fern", type: "plant"}, 'Ferns');
+const [data2, setData2] = useGodData({name: "Cactus", type: "plant"}, 'Cactuses');
+```
+
+When using the component be sure to use the same private data area name for components you wish to share data.
+
+```
+const ComponentA = () => {
+    const [data1, setData1] = useGodData({name: "Fern", type: "plant"}, 'Ferns');
+    const [data2, setData2] = useGodData({name: "Cactus", type: "plant"}, 'Cactuses');
+
+    return <>This plant is a {data1["name"]} and this one a {data2["name"]}</>
+}
+
+const ComponentB = () => {
+    const [data2, setData2] = useGodData({name: "Cactus", type: "plant"}, 'Cactuses');
+
+    return <>This {data2["type"]} is a {data2["name"]}}</>
+}
+
+const ComponentC = () => {
+    const [data1, setData1] = useGodData(undefined, 'Ferns');
+    useEffect(()=>{  
+       let temp = {...data1};
+       temp['name'] = 'Eagle Fern'
+       setData1(temp);
+    }, []);
+    return <>This {data1["type"]} is a {data1["name"]}}</>
+}
+
+```
+Note due to the shared nature of the component, you can get race conditions if not used correctly, if you wish to initialize components, it is better to initialize data in higher-level components (but you can do it anywhere).
 
 ## Limitations and Know Issues
 
