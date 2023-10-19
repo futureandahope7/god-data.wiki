@@ -51,6 +51,16 @@ The usage is as follows:
     const AComponent = () => {
         const [data, setData, updateAll] = useGodData({name: 'Robert', age: 48}, 'a-unique-key-to-link-data');
 
+        
+
+        return <>{typeof data['name'] !== 'undefined' ? data['name] + ' ' + data['age']: ''}</>;
+    
+    }
+
+
+    const BComponent = () => {
+        const [data, setData, updateAll] = useGodData(undefined, 'a-unique-key-to-link-data');
+
         useEffect(()=> {
         
             //replace all data in object
@@ -58,13 +68,18 @@ The usage is as follows:
         
         }, []);
 
-        return <>{typeof data['name'] !== 'undefined' ? data['name] + ' ' + getDataByKey('age'): ''}</>;
-    
+        return <></>;
+    }
+
+    const Main = () => {
+
+     return <><AComponent /><Bcomponent /></>;
+
     }
 ```
 
 
-The above will return <>Allan 46</>
+Main above will return <><>Allan 46</><></></>
 
 ## Features
 
