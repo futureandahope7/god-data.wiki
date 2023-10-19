@@ -28,11 +28,14 @@ The purpose of this package is to share data between React components without ha
         return <>Hi there {data['name']}</>;
     }
 
+    const Main = () => { 
+
      return <><ComponentA /><ComponentB /></>;
+   }
 
 ```
 
-The above will output <><>God</> <>Hi there Jesus</></>. The components share the references from the hook useGodData(). In this way, we are sharing one data reference between components. No matter where they are in the component tree each instance of useGodData() will share the same data. When one is updated all are.
+The Main component above will output <><>God</> <>Hi there Jesus</></>. The components share the references from the hook useGodData(). In this way, we are sharing one data reference between components. No matter where they are in the component tree each instance of useGodData() will share the same data. When one is updated all are.
 
 
 
