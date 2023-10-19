@@ -1,6 +1,6 @@
 # god-data npm package
 
-The purpose of this package is to share data between React components without having to pass around properties or other like methods. Every time you update one of the hooks it updates all uses of the hook. It essentially shares a global variable between components. It is like a useState variable that is global.
+The purpose of this package is to share data between React components without having to pass around properties or other like methods. Every time you update one of the hooks it updates all uses of the hook. It essentially shares a global variable between components. It is like a useState variable that is global. You can store any type of data in the variable.
 
 ***
 **Note: Although we do our best to ensure the working functionality of this package, this package is still experimental, it is not recommended to use it in mission-critical applications.**
