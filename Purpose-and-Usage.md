@@ -41,7 +41,7 @@ The usage is as follows:
     import useGodData from 'god-data'
     
     const AComponent = () => {
-        const [data, setData, updateAll] = useGodData({name: 'Robert', age: 48}, 'a-unique-key-to-protect-data');
+        const [data, setData, updateAll] = useGodData({name: 'Robert', age: 48}, 'a-unique-key-to-link-data');
 
         useEffect(()=> {
         
