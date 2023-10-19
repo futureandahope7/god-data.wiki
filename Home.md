@@ -3,7 +3,7 @@
 The purpose of this package is to share data between React components without having to pass around properties. Every time you update one of the hooks it updates all uses of the hook. 
 
 ***
-**Note: Although we do our best to ensure the working functionality of this package. This package is still experimental, it is not recommended to use it in mission-critical applications.**
+**Note: Although we do our best to ensure the working functionality of this package, this package is still experimental, it is not recommended to use it in mission-critical applications.**
 ***
 
 
