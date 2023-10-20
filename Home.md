@@ -137,7 +137,8 @@ const [data, setData, updateAll] = useGodData(new Test(), 'test');
        //push the change to all hooks
        updateAll();
    }, [someprop]);
-
+    
+   return <>{data ? data.get("name") : ''}</>
 }
 
 ```
@@ -247,6 +248,8 @@ const Component = ({someprop}) =>
     const doSomeOperationOnUpdate = () => {
         //do work
     }
+
+    return <>{data ? data.get("name") : ''}</>
 
 }
 ```
