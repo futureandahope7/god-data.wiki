@@ -11,7 +11,7 @@ The purpose of this package is to share data between React components without ha
 
 
 ```
-    import useGodData from 'god-data'
+    import useGodData, {GodPrivateData} from 'god-data'
 
     const ComponentA = () => {
         const [data, setData] = useGodData({name: "Robert", type: "person"}, 'living');
@@ -30,7 +30,7 @@ The purpose of this package is to share data between React components without ha
 
     const Main = () => { 
 
-     return <><ComponentA /><ComponentB /></>;
+     return <GodPrivateData><ComponentA /><ComponentB /></GodPrivateData>;
    }
 
 ```
@@ -49,7 +49,7 @@ The usage is as follows:
 
 
 ```    
-    import useGodData from 'god-data'
+    import useGodData, {GodPrivateData} from 'god-data'
     
     const AComponent = () => {
         const [data, setData, updateAll] = useGodData({name: 'Robert', age: 48}, 'a-unique-key-to-link-data');
@@ -76,7 +76,7 @@ The usage is as follows:
 
     const Main = () => {
 
-     return <><AComponent /><Bcomponent /></>;
+     return <GodPrivateData><AComponent /><Bcomponent /></GodPrivateData>;
 
     }
 ```
@@ -142,7 +142,52 @@ const [data, setData, updateAll] = useGodData(new Test(), 'test');
 }
 
 ```
- 
+## Protecting Your Data
+To prevent cross-access of data. i.e people using your private dataset key, to read and write to your data. You need to wrap your application in the GodPrivateData tag. 
+
+```
+import useGodData, {GodPrivateData} from 'god-data'
+
+const Main = () => {
+
+
+return <GodPrivateData><AppContainingSubsequentCallsToHook /></GodPrivateData>;
+
+}
+
+const AppContainingSubsequentCallsToHook = () =>{
+    const [data, setData] = useGodData([{name: "Robert", type: "person"}], 'futureandahope7.people');
+    
+    const people = data.map((value)=>{
+        return <div>{value['name']}</div>
+    });
+
+    return <div><div>Here are some people we know:</div> {people}</div> 
+}
+
+
+```
+
+When you use the GodPrivateData tag set any calls to useGodData within the tags are protected so no one at a higher level can access them. This prevents people from using your namespace (private data set) to access or change your data.
+
+You may also nest these data sets like follows:
+
+```
+
+const Testing = () => {
+    return <GodPrivateData>
+                <PrivateComponent />
+                <GodPrivateData>
+                    <PrivateComponent2 />
+                    <PrivateComponent3 />
+                </GodPrivateData>
+                <PrivateComponent />
+            </GodPrivateData>
+
+}
+
+```
+Each internal GodPrivateData tag becomes its own private dataset, and its children components become private, and will not be shared or read by external components.
 
 ## Private Data Sets
 
@@ -334,6 +379,3 @@ const Component = ({someprop}) =>
 
 ```
 
-### Data Exposure
-
-Because the variable that holds the data you supply is truly global if someone scrapes your code for namespaces (private data areas), they could use that namespace to access or modify the data in your component. 
