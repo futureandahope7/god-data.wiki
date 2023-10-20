@@ -3,7 +3,7 @@
 The purpose of this package is to share data between React components without having to pass around properties or other like methods. Every time you update one of the hooks it updates all uses of the hook. It essentially shares a global variable between components. It is like a useState variable that is global. You can store any type of data in the variable. You can create multiple global variables by adding a second parameter to the hook, using what we call linked data sets, you can create a large number of these self-updating variables.
 
 ***
-**Note: Although we do our best to ensure the working functionality of this package, this package is still experimental, it is not recommended to use it in mission-critical applications.**
+**Note: Although we do our best to ensure the working functionality of this package, this package is still experimental, it is not recommended to use it in mission-critical applications, like healthcare.**
 ***
 
 
@@ -45,7 +45,9 @@ To use this package, use the following command.
 
 `npm install god-data`
 
-The usage is as follows:
+Always use the latest version of this package, as older versions are often bug-ridden, and in some cases do not function. 
+
+Below is an example of the functions usage:
 
 
 ```    
@@ -87,10 +89,10 @@ Main above will return <><>Allan 46</><></></>
 ## Features
 
 ### data
-Returns the data you have stored.
+Returns the data you have stored. Is the data variable.
 
 ### setData
-Sets the data in the hook to the data you provide as a parameter.
+Sets the data in the hook to the data you provide as a parameter. i.e. sets the data variable.
 
 
 ```    
@@ -109,7 +111,7 @@ Will return bible.
 
 ### updateAll
 
-Force a refresh of all components after a non-updating call.
+Force a refresh of all React components connected to the data variable after a non-updating call.
 
 ```
 class Test {
