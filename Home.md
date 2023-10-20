@@ -142,52 +142,7 @@ const [data, setData, updateAll] = useGodData(new Test(), 'test');
 }
 
 ```
-## Protecting Your Data
-To prevent cross-access of data. i.e people using your linked dataset key, to read and write to your data. You need to wrap your application in the GodPrivateData tag. 
 
-```
-import useGodData, {GodPrivateData} from 'god-data'
-
-const Main = () => {
-
-
-return <GodPrivateData><AppContainingSubsequentCallsToHook /></GodPrivateData>;
-
-}
-
-const AppContainingSubsequentCallsToHook = () =>{
-    const [data, setData] = useGodData([{name: "Robert", type: "person"}], 'futureandahope7.people');
-    
-    const people = data.map((value)=>{
-        return <div>{value['name']}</div>
-    });
-
-    return <div><div>Here are some people we know:</div> {people}</div> 
-}
-
-
-```
-
-When you use the GodPrivateData tag set any calls to useGodData within the tags are protected so no one at a higher level can access them. This prevents people from using your namespace (linked data set) to access or change your data.
-
-You may also nest these data sets like follows:
-
-```
-
-const Testing = () => {
-    return <GodPrivateData>
-                <PrivateComponent />
-                <GodPrivateData>
-                    <PrivateComponent2 />
-                    <PrivateComponent3 />
-                </GodPrivateData>
-                <PrivateComponent />
-            </GodPrivateData>
-
-}
-
-```
-Each internal GodPrivateData tag becomes its own private dataset, and its children components become private, and will not be shared or read by external components.
 
 ## Linked Data Sets
 
@@ -254,7 +209,52 @@ const ComponentC = () => {
 }
 
 ```
+## Protecting Your Data
+To prevent cross-access of data. i.e people using your linked dataset key, to read and write to your data. You need to wrap your application in the GodPrivateData tag. 
 
+```
+import useGodData, {GodPrivateData} from 'god-data'
+
+const Main = () => {
+
+
+return <GodPrivateData><AppContainingSubsequentCallsToHook /></GodPrivateData>;
+
+}
+
+const AppContainingSubsequentCallsToHook = () =>{
+    const [data, setData] = useGodData([{name: "Robert", type: "person"}], 'futureandahope7.people');
+    
+    const people = data.map((value)=>{
+        return <div>{value['name']}</div>
+    });
+
+    return <div><div>Here are some people we know:</div> {people}</div> 
+}
+
+
+```
+
+When you use the GodPrivateData tag set any calls to useGodData within the tags are protected so no one at a higher level can access them. This prevents people from using your namespace (linked data set) to access or change your data.
+
+You may also nest these data sets like follows:
+
+```
+
+const Testing = () => {
+    return <GodPrivateData>
+                <PrivateComponent />
+                <GodPrivateData>
+                    <PrivateComponent2 />
+                    <PrivateComponent3 />
+                </GodPrivateData>
+                <PrivateComponent />
+            </GodPrivateData>
+
+}
+
+```
+Each internal GodPrivateData tag becomes its own private dataset, and its children components become private, and will not be shared or read by external components.
 
 ## Limitations and Know Issues
 
