@@ -266,10 +266,8 @@ class User {
        this.state = Date.now().toString(36) + Math.random().toString(36).substring(2);
    }
     get = (i) =>{
-        if(typeof this.item[i] !== 'undefied'){
-            return this.item[i];
-        }
-        return undefined;
+        return this.item[i];
+       
     }
 
 
