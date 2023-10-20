@@ -210,7 +210,7 @@ const ComponentC = () => {
 
 ```
 ## Protecting Your Data
-To prevent cross-access of data. i.e people using your linked dataset key, to read and write to your data. You need to wrap your application in the GodPrivateData tag. 
+To prevent cross-access of data. i.e people using your linked dataset key, to read and write to your data. You need to wrap your application in the GodPrivateData tag. If you do this it will reduce the likelihood that people will be able through javascript code to modify or access your data.
 
 ```
 import useGodData, {GodPrivateData} from 'god-data'
@@ -235,7 +235,7 @@ const AppContainingSubsequentCallsToHook = () =>{
 
 ```
 
-When you use the GodPrivateData tag set any calls to useGodData within the tags are protected so no one at a higher level can access them. This prevents people from using your namespace (linked data set) to access or change your data.
+When you use the GodPrivateData tag set any calls to useGodData within the tags are protected so no one at a higher level can access them using calls to useGodData. This prevents people from using your namespace (linked data set) to access or change your data using this library.
 
 You may also nest these data sets like follows:
 
@@ -254,7 +254,7 @@ const Testing = () => {
 }
 
 ```
-Each internal GodPrivateData tag becomes its own private dataset, and its children components become private, and will not be shared or read by external components.
+Each internal GodPrivateData tag becomes its own private dataset, and its children components become private, and will not be shared or read by external instances of useGodData.
 
 ## Limitations and Know Issues
 
