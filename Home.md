@@ -259,7 +259,7 @@ To solve this issue move state into the object and test for it.
 ```
 class User {
 
-    item = {firstname: 'Anita', lastname: 'Palmer', birth_date: '1978-06-20', job: 'Computer Programmer' };
+    item = {firstname: 'Anita', lastname: 'Palmer', birth_date: '1978-06-20', job: 'Farmer' };
    state = 0;
 
    constructor() {
