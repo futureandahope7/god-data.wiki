@@ -143,7 +143,7 @@ const [data, setData, updateAll] = useGodData(new Test(), 'test');
 
 ```
 ## Protecting Your Data
-To prevent cross-access of data. i.e people using your private dataset key, to read and write to your data. You need to wrap your application in the GodPrivateData tag. 
+To prevent cross-access of data. i.e people using your linked dataset key, to read and write to your data. You need to wrap your application in the GodPrivateData tag. 
 
 ```
 import useGodData, {GodPrivateData} from 'god-data'
