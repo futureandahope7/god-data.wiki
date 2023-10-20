@@ -168,7 +168,7 @@ const AppContainingSubsequentCallsToHook = () =>{
 
 ```
 
-When you use the GodPrivateData tag set any calls to useGodData within the tags are protected so no one at a higher level can access them. This prevents people from using your namespace (private data set) to access or change your data.
+When you use the GodPrivateData tag set any calls to useGodData within the tags are protected so no one at a higher level can access them. This prevents people from using your namespace (linked data set) to access or change your data.
 
 You may also nest these data sets like follows:
 
