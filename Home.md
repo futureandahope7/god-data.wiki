@@ -253,3 +253,83 @@ const Component = ({someprop}) =>
 
 }
 ```
+
+To solve this issue move state into the object and test for it.
+
+```
+class User {
+
+    item = {firstname: 'Anita', lastname: 'Palmer', birth_date: '1978-06-20', job: 'Computer Programmer' };
+   state = 0;
+
+   constructor() {
+       this.state = Date.now().toString(36) + Math.random().toString(36).substring(2);
+   }
+    get = (i) =>{
+        if(typeof this.item[i] !== 'undefied'){
+            return this.item[i];
+        }
+        return undefined;
+    }
+
+
+
+    set = (k, i) =>{
+        this.item[k] = i;
+        this.stateChange();
+    }
+
+    getString = (i) => {
+        let val = this.get(i);
+        if(typeof val !== 'undefined'){
+            return val.toString();
+        }
+        return '';
+    }
+
+    readData = () =>{
+        const thisUser = this
+        return new Promise((resolve, reject)=>{
+            thisUser.item = {firstname: 'Robert', lastname: 'Palmer', birth_date: '1970-09-12', job: 'Computer Programmer' };
+            thisUser.stateChange();
+            resolve();
+        })
+    }
+
+    stateChange = () =>{
+        this.state = Date.now().toString(36) + Math.random().toString(36).substring(2);
+    }
+
+     getState = () => {
+        return this.state;
+     }
+
+
+
+}
+
+const Component = ({someprop}) =>
+    const [data, setData, updateAll] = useGodData(new User(), 'futureandahope7.user');
+
+    useEffect(()=>{
+   
+       //does not cause state change. Local to object only.
+       data.set("name", someprop);
+
+       //push the change to all hooks
+       updateAll();
+   }, [someprop]);
+
+   useEffect(()=> {
+        doSomeOperationOnUpdate();
+   }, [data ? data.getState() : 0]);
+
+    const doSomeOperationOnUpdate = () => {
+        //do work
+    }
+
+    return <>{data ? data.get("name") : ''}</>
+
+}
+
+```
