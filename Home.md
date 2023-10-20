@@ -189,9 +189,9 @@ const Testing = () => {
 ```
 Each internal GodPrivateData tag becomes its own private dataset, and its children components become private, and will not be shared or read by external components.
 
-## Private Data Sets
+## Linked Data Sets
 
-A private data set is created when you provide a second string parameter to the hook, it is essentially a namespace for the data. A private data set has two purposes, 1) it ties together the data between hooks that use the same namespace, and 2) It creates its own separate data area. Private data sets are needed if you expect this component to be used by others in a project, you should always assume this is the case. If you don't specify a data set the default will be used. A data set both default and private uses a single global variable, so you must be careful of data collisions by adding namespaces/private data sets, which create a private area in the global variable. Use a unique key for your data set that no one else is likely to use, this will create a private data area that is less likely to have collisions. e.g.
+A linked data set is created when you provide a second string parameter to the hook, it is essentially a namespace for the data. A linked data set has two purposes, 1) it ties together the data between hooks that use the same namespace, and 2) It creates its own separate data area. Linked data sets are needed if you expect this component to be used by others in a project, you should always assume this is the case. If you don't specify a linked data set the default will be used. A data set both default and private uses a single global variable, so you must be careful of data collisions by adding namespaces/private data sets, which create a private area in the global variable. Use a unique key for your data set that no one else is likely to use, this will create a private data area that is less likely to have collisions. e.g.
 
 ```
 const [data, setData] = useGodData({name: "Robert", type: "person"}, 'my_cool_namespace.my_private_area'); 
@@ -216,7 +216,7 @@ Some uses below:
 
 Unlike Reacts useState, useGodData does not create a new private variable on each call of the function. You must specify which useGodData's are connected by using a unique id.
 
-The following will cause errors. Because both storage locations share the same data variable (private data area).
+The following will cause errors. Because both storage locations share the same data variable (linked data set).
 ```
 const [data1, setData1] = useGodData({name: "Fern", type: "plant"});
 const [data2, setData2] = useGodData({name: "Cactus", type: "plant"});
@@ -227,7 +227,7 @@ const [data1, setData1] = useGodData({name: "Fern", type: "plant"}, 'Ferns');
 const [data2, setData2] = useGodData({name: "Cactus", type: "plant"}, 'Cactuses');
 ```
 
-When using the component be sure to use the same private data area name for components you wish to share data.
+When using the component be sure to use the same linked data area name for components you wish to share data.
 
 ```
 const ComponentA = () => {
@@ -254,7 +254,7 @@ const ComponentC = () => {
 }
 
 ```
-Note due to the shared nature of the component, you can get race conditions if not used correctly, if you wish to initialize components, it is better to initialize data in higher-level components (but you can do it anywhere).
+
 
 ## Limitations and Know Issues
 
