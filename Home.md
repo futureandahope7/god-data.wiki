@@ -151,7 +151,7 @@ const [data, setData, updateAll] = useGodData(new Test(), 'test');
 A linked data set is similar to a specialized data category, essentially a variable, designated by providing the hook with a second string parameter, which you can think of as a variable name. Its role is twofold: 1) It connects data between hooks that share the same category (variable), and 2) It establishes its own distinct data space, effectively creating a separate variable. You should utilize linked data sets when you anticipate that others will use this component in a project, which is often the default scenario. It's also helpful when you require multiple data storage variables. If you don't specify a linked data set, the system will default to using a global one. It's important to note that both the default and private data sets operate within a single global variable, potentially leading to data conflicts. To prevent such conflicts, you should establish private data areas by using unique keys that are unlikely to be used by others, safeguarding your data from potential clashes with others' information. e.g.
 
 ```
-const [data, setData] = useGodData({name: "Robert", type: "person"}, 'my_cool_namespace.my_private_area'); 
+const [data, setData] = useGodData({name: "Robert", type: "person"}, 'my_cool_namespace.my_shared_variable_name'); 
 ```
 
 Some uses below:
