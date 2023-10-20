@@ -215,6 +215,20 @@ Note due to the shared nature of the component, you can get race conditions if n
 The hook will not always return a new reference, e.g. in the case of an object reference being stored in data, and a updateAll call being used. This can result in watching functions (like useEffect with parameters) failing. The following code will fail to call the function doSomeOperationOnUpdate() even though the data variable will change state.
 
 ```
+    class Test {
+
+    item = {};
+
+    get = (i) =>{
+        return this.item[i];
+    }
+
+    set = (k, i) =>{
+        this.item[k] = i;
+    }
+}
+
+const Component = ({someprop}) =>
     const [data, setData, updateAll] = useGodData(new Test(), 'test');
 
     useEffect(()=>{
