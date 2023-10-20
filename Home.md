@@ -332,8 +332,8 @@ const Component = ({someprop}) =>
 
 }
 
+```
+
 ###Data Exposure
 
 Because the variable that holds the data you supply is truly global if someone scrapes your code for namespaces (private data areas), they could use that namespace to access or modify the data in your component. 
-
-```
