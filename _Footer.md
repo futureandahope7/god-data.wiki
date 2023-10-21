@@ -2,4 +2,6 @@
 
 Please report any issues you have with this component, and we will see if we can fix them.
 
-![God-Data](https://repository-images.githubusercontent.com/706591774/6e76538b-6788-4088-a17d-767bf5891d83)
+![God Data](https://repository-images.githubusercontent.com/706591774/6e76538b-6788-4088-a17d-767bf5891d83)
+
+See the [component god-data on npmjs.com](https://www.npmjs.com/package/god-data).
