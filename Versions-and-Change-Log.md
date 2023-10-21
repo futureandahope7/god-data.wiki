@@ -1,13 +1,13 @@
 ## History of Component
 
 ### Which versions are stable?
-Any version below **1.6.6** should be considered unstable. 1.6.6 is the first release version, that functions under our test conditions.
+Any version below **1.6.6** should be considered highly unstable. 1.6.6 is the first release version, that functions under our test conditions, yet we can not say it is a stable version. The only reason we are in v1's is that we released a simple version initially.
 
 This component has been tested in both React for Web and React Native (on iOS).
 
 
 ***
-**Note: due to the age of this component, and its ongoing testing, we do not recommend that you use it for any application that could result in financial loss or loss to persons, i.e. medical field. It may still be considered unstable.**
+**Note: due to the age of this component, and its ongoing testing, we do not recommend that you use it for any application that could result in financial loss or loss to persons, i.e. medical field. It is still considered unstable.**
 ***
 
 ### Change Log
