@@ -41,6 +41,7 @@ These versions are highly unstable. Some will cause a total system failure. Some
 * Added keys to allow for many separate data areas.
 
 ### 1.0.0
+Initial Release
 
 **_Notes_**
 
