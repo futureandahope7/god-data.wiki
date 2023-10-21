@@ -1,4 +1,4 @@
-## Stable Versions and Change Log
+## History of Component
 
 ### Which versions are stable?
 Any version below **1.6.6** should be considered unstable. 1.6.6 is the first release version, that functions under our test conditions.
@@ -9,10 +9,32 @@ This component has been tested in both React for Web and React Native (on iOS).
 
 **1.6.6** - Updated Saturday 2023-10-20
 
-_Changed_
+**_Changed_**
 * Changed the order of features that set the Secure Data Area, after a tag is closed. This was done to prevent system crashes if the variable was empty. 
 
-_To Do_
+**_To Do_**
 * To prevent a very minor memory leak, likely to be only a few kb, remove the Security Data Area key on the deleting of the hooks.
 * Before using pop features ensure the array has a value.
+
+**1.6.5** - Updated Saturday 2023-10-20
+
+**_To Do_**
+* Fix order of Secure Data Area updating to prevent crashes
+
+**< 1.6.5** - Depreciated Code base
+
+**_Notes_**
+
+These versions are highly unstable. Some will cause a total system failure. Some were not liked correctly to exports. Others will cause an infinite loop on updating calls. These errors were introduced as fixes were made in a mad dash to fix the following errors that were not thought through in the first 1.0.0 release.
+
+**_Changed_**
+* Added Security Feature to help prevent data modification across components.
+* Added features to prevent memory leaks on deleting components.
+* Added keys to allow for many separate data areas.
+
+**1.0.0**
+
+**_Notes_**
+
+Was a bare-bones component that at the time I thought worked. Over time and usage, new problems were found and potentially fixed.
 
