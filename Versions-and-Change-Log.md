@@ -1,6 +1,6 @@
-## History of Component
+# History of Component
 
-### Which versions are stable?
+## Which versions are stable?
 Any version below **1.6.6** should be considered highly unstable. 1.6.6 is the first release version, that functions under our test conditions, yet we can not say it is a stable version. The only reason we are in v1's is that we released a simple version initially.
 
 This component has been tested in both React for Web and React Native (on iOS).
@@ -10,9 +10,10 @@ This component has been tested in both React for Web and React Native (on iOS).
 **Note: due to the age of this component, and its ongoing testing, we do not recommend that you use it for any application that could result in financial loss or loss to persons, i.e. medical field. It is still considered unstable.**
 ***
 
-### Change Log
+## Change Log
 
-**1.6.6** - Updated Saturday 2023-10-20
+### 1.6.6
+Updated Saturday 2023-10-20
 
 **_Changed_**
 * Changed the order of features that set the Secure Data Area, after a tag is closed. This was done to prevent system crashes if the variable was empty. 
@@ -21,12 +22,14 @@ This component has been tested in both React for Web and React Native (on iOS).
 * To prevent a very minor memory leak, likely to be only a few kb, remove the Security Data Area key on the deleting of the hooks.
 * Before using pop features ensure the array has a value.
 
-**1.6.5** - Updated Saturday 2023-10-20
+### 1.6.5
+Updated Saturday 2023-10-20
 
 **_To Do_**
 * Fix order of Secure Data Area updating to prevent crashes
 
-**< 1.6.5** - Depreciated Code base
+### < 1.6.5
+Depreciated Code base
 
 **_Notes_**
 
@@ -37,7 +40,7 @@ These versions are highly unstable. Some will cause a total system failure. Some
 * Added features to prevent memory leaks on deleting components.
 * Added keys to allow for many separate data areas.
 
-**1.0.0**
+### 1.0.0
 
 **_Notes_**
 
