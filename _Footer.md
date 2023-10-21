@@ -1,4 +1,4 @@
-## Have a problem with this component?
+## Have a problem with our component god-data?
 
 Please [report any issues](https://github.com/futureandahope7/god-data/issues) you have with this component, and we will see if we can fix them.
 
