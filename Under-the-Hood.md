@@ -183,4 +183,10 @@ Every time a hook is run in code, we record its update function in an array. We 
 
 So that is it. If you wish to see how the code keeps track of hashes and ids, see the full code. In our repo. 
 
+### Memory Usage
 
+When a component is deleted that contains hooks, we remove its reference global from memory. Because components are created and destroyed often this tidy-up is done to ensure no memory leak occurs.
+
+This component may appear memory intensive, but that is just because it stores any data you give it. As you add to it memory usage increases, when you delete from it (by replacing data) memory is freed.
+
+Any memory leaks should be minimal, certainly not enough to crash the app. However, if you do find irregular behavior be sure to let us know.
