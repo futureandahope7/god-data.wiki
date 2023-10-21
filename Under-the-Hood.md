@@ -121,4 +121,66 @@ const GodEndPrivateData = () => {
 
 Although React appears to traverse the tree in a way that this code functions. There may be edge cases where it will fail. If there is a failure components will likely suddenly appear in the default data hash.
 
+### How Hooks are updated
+Every time a hook is run in code, we record its update function in an array. We list all hooks that need to be updated this way. When we need an update of all our hooks we traverse the array, and call the update function for the hook. This causes a rerender of any instate hooks. The method of doing this is really simple.
+
+```
+    //the variable used to force update of hooks
+    const [counter, setCounter] = useState(-1);
+
+   //update all the refresh functions to use the current instance of the component that is in state.
+   const updateRefresh = () =>{
+        let len = goddata.private.instances[pd][priv].length;
+        let found = false;
+        for(let i = 0; i < len; i++){
+            if(goddata.private.instances[pd][priv][i]['id'] === id){
+                goddata.private.instances[pd][priv][i]['id'] = id;
+                goddata.private.instances[pd][priv][i]['fn'] = refresh;
+                found = true;
+                break;
+            }
+        }
+        if(!found) {
+            goddata.private.instances[pd][priv].push({id: id, fn: refresh});
+        }
+    }
+
+   //when needed fire of all the in-state components functions
+   const updateAll = () =>{
+
+        goddata.private.instances[pd][priv] = goddata.private.instances[pd][priv].filter((val)=>{
+            if(typeof val['fn'] === 'function'){
+                return true;
+            }
+            return false;
+        });
+        goddata.private.instances[pd][priv].map((val)=>{
+            if(typeof val['fn'] === 'function'){
+                val['fn']();
+                return true;
+            }
+            return false;
+        })
+    }
+
+    //this is the function we call to reload the hook
+    const refresh = () =>{
+        if(counter > 1000){
+            goddata.private.counter = 0;
+            setCounter(0);
+
+        } else {
+            goddata.private.counter++;
+            setCounter(Math.ceil(goddata.private.counter));
+        }
+    }
+
+    updateRefresh();
+
+    return [goddata.private.data[pd][priv], update, updateAll];
+
+```
+
+So that is it. If you wish to see how the code keeps track of hashes and ids, see the full code. In our repo. 
+
 
