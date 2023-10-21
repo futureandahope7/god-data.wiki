@@ -8,6 +8,26 @@ This component uses a global variable to store all data that is sent via hooks. 
     const [data, setData, updateAll] = useGodData(undefined, 'my-hash-key');
 ```
 
+In the code below the variable "priv" becomes 'my-hash-key'. The variable "pd" is the private data area to which the data belongs, this contains a unique ID associated with the GodPrivateData tag. The variable "i" is just an array counter. The variable "id" is the unique ID associated with the hook, which never changes.
+
+```
+const updateRefresh = () =>{
+        let len = goddata.private.instances[pd][priv].length;
+        let found = false;
+        for(let i = 0; i < len; i++){
+            if(goddata.private.instances[pd][priv][i]['id'] === id){
+                goddata.private.instances[pd][priv][i]['id'] = id;
+                goddata.private.instances[pd][priv][i]['fn'] = refresh;
+                found = true;
+                break;
+            }
+        }
+        if(!found) {
+            goddata.private.instances[pd][priv].push({id: id, fn: refresh});
+        }
+    }
+```
+
 ### Private Data 
 To prevent data modification within the library, private data sets can be created by wrapping them with the GodPrivateData tag.
 
