@@ -5,6 +5,11 @@ Any version below **1.6.6** should be considered unstable. 1.6.6 is the first re
 
 This component has been tested in both React for Web and React Native (on iOS).
 
+
+***
+**Note: due to the age of this component, and its ongoing testing, we do not recommend that you use it for any application that could result in financial loss or loss to persons, i.e. medical field. It may still be considered unstable.**
+***
+
 ### Change Log
 
 **1.6.6** - Updated Saturday 2023-10-20
