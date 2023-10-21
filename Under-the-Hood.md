@@ -1,11 +1,14 @@
 ## How it works
 
+### Global Variable and Hash Keys
 This component uses a global variable to store all data that is sent via hooks. It stores any data sent in a multi-dimensional data object, similar to a hash. Each time you create a linked data set, using the second parameter, a new record is added to the hash object. 
+
 
 ```
     const [data, setData, updateAll] = useGodData(undefined, 'my-hash-key');
 ```
 
+### Private Data 
 To prevent data modification within the library, private data sets can be created by wrapping them with the GodPrivateData tag.
 
 ```
@@ -64,7 +67,7 @@ const AppWorker = () => {
 
 
 ```
-
+## Possible Problem with Private Data 
 
 ***
 
@@ -116,6 +119,6 @@ const GodEndPrivateData = () => {
 }
 ```
 
-Although React appears to traverse the tree in a way that this code functions. There may be edge cases where it will fail.
+Although React appears to traverse the tree in a way that this code functions. There may be edge cases where it will fail. If there is a failure components will likely suddenly appear in the default data hash.
 
 
