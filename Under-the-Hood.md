@@ -95,51 +95,7 @@ const AppWorker = () => {
 
 ***
 
-To demonstrate this I have included the code as of version 1.6.6 that keeps track of the hash keys.
-
-```
-   export const GodPrivateData = ({children}) =>{
-    //create a unique id for the Private data, used as the primary hash key. Ensure it does not change by adding it to a state variable.
-    const [id, setId] = useState(Date.now().toString(36) + Math.random().toString(36).substring(2));
-    
-    //record the last hash key of higher level components so it can be remembered after we exit the private area 
-    goddata.private.privateDataLastId.push(goddata.private.privateDataLast);
-    
-    //push the id of the private area into the variable used to remember the hash key
-    goddata.private.privateDataId.push(id);
-    //set the current hash that should be used in all child components to identify the private area
-    goddata.private.privateDataLast = id;
-
-    //populate the component with its children followed by a closing tag that wraps up the operation
-    return React.createElement(React.Fragment, {}, children, React.createElement(GodEndPrivateData, {}));
-}
-
-//this is the closing tag that wraps up the operation
-const GodEndPrivateData = () => {
-
-    //remove the id from the area that remembers what hash we need to use in child components
-    goddata.private.privateDataId.pop();
-
-    //if we have poped off the default area we need to add it back on.
-    if(goddata.private.privateDataId.length === 0){
-
-        goddata.private.privateDataId = ['default'];
-    }
-    
-    //get the last id that was used for private data areas incase we have further child components in teh tree.
-    goddata.private.privateDataLast = goddata.private.privateDataLastId.pop();
-
-    //if we have poped off the default area add it back on
-    if(goddata.private.privateDataLastId.length === 0){
-        goddata.private.privateDataLastId = ['default'];
-    }
-
-    
-    return React.createElement(React.Fragment, {});
-}
-```
-
-Although React appears to traverse the tree in a way that this code functions. There may be edge cases where it will fail. If there is a failure components will likely suddenly appear in the default data hash.
+Although React appears to traverse the tree in a way that this code functions. There may be edge cases where it will fail. If there is a failure components will likely suddenly appear in the wrong data set.
 
 ### How Hooks are updated
 Every time a hook is run in code, we record its update function in an array. We list all hooks that need to be updated this way. When we need an update of all our hooks we traverse the array, and call the update function for the hook. This causes a rerender of any instate hooks. The method of doing this is really simple.
