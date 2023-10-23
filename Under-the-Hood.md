@@ -28,74 +28,7 @@ const updateRefresh = () =>{
     }
 ```
 
-### Private Data 
-To prevent data modification within the library, private data sets can be created by wrapping them with the GodPrivateData tag.
 
-```
-return <GodPrivateData><PrivateComponentsOrApp /></GodPrivateData>
-
-```
-
-This tag prevents standard javascript calls using the library for accessing the data contained in the tag. The data is not "safe" however, it can still be accessed using developer tools in a web browser. It is just protected from internal programmatic access. Whenever you create a component using the library it should be wrapped in a GodPrivateData tag, in-case other people or components use the same library. This is because a standard one-page app, that shares the component, also shares the data area. 
-
-```
-Your Component
----------------
-
-const ActualWork = () => {
-    const [data, setData, updateAll] = useGodData({type: "Apache", name: "Warbird", model: "1.2"}, 'helicopter');
-
-
-    return <View>I fly an {data["type"]} <Text onPress={()=>{ 
-        if(data){
-           let temp = {...data};
-           temp['model'] = (temp['model'] * 1) + 0.1;
-           setData(temp);
-        }
-
-     }}>Update</Text></View>
-}
-
-const MyComponent = () =>{
-    //ensure no calls are made to useGodData() in the root element.
-
-   return <GodPrivateData><ActualWork /></GodPrivateData>
-
-}
-
-
-export default MyComponent
-
-The App
--------
-
-import MyComponent from 'flights';
-
-const App = () => {
-    return <GodPrivateData><AppWorker /></GodPrivateData>
-}
-
-const AppWorker = () => {
-    //because MyComponent was created with a <GodPrivateData> tag this following code can not access its data, even though the component
-    //being used uses the same linked area or hash key. Any changes here will not affect the component we have installed.
-
-    const [data, setData, updateAll] = useGodData([{video: "YouTube", type: "Nuts"}], 'helicopter');
-
-
-    return <MyComponent />
-}
-
-
-```
-### Possible Problem with Private Data 
-
-***
-
-**Note: This security feature has been tested under many scenarios and works efficiently in most cases. However, we are still not convinced it will work in all circumstances. There may be async conditions under which react may cause key corruption. Because this component is still in the early stages of development if you notice variables dropping out of scope, i.e. not being updated when they should, it may be due to our poor understanding of React updating methods.**
-
-***
-
-Although React appears to traverse the tree in a way that this code functions. There may be edge cases where it will fail. If there is a failure components will likely suddenly appear in the wrong data set.
 
 ### How Hooks are updated
 Every time a hook is run in code, we record its update function in an array. We list all hooks that need to be updated this way. When we need an update of all our hooks we traverse the array, and call the update function for the hook. This causes a rerender of any instate hooks. The method of doing this is really simple.
