@@ -1,9 +1,9 @@
 # History of Component
 
 ## Which versions are stable?
-Any version below **1.6.6** should be considered highly unstable. 1.6.6 is the first release version, that functions under our test conditions, yet we can not say it is a stable version. The only reason we are in v1's is that we released a simple version initially.
+Any version below **1.7.0** should be considered highly unstable. 1.7.0 is a new release, too new to be called stable, but it functions under most of our test conditions, yet we can not say it is a stable version. The only reason we are in v1's is that we released a simple version initially.
 
-This component has been tested in both React for Web and React Native (on iOS).
+This component is being tested on both React for Web and React Native (on iOS).
 
 
 ***
@@ -11,6 +11,15 @@ This component has been tested in both React for Web and React Native (on iOS).
 ***
 
 ## Change Log
+
+### 1.7.0
+Updated 2023-10-23
+
+**_Changed_**
+* Total redo of the code base, to deal with async calls and data drop-ins.
+
+**_To Do_**
+Cannot read properties of undefined (reading 'done') showing on some builds.
 
 ### 1.6.6
 Updated Saturday 2023-10-20
