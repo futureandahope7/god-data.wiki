@@ -1,7 +1,7 @@
 # History of Component
 
 ## Which versions are stable?
-Any version below **1.7.0** should be considered highly unstable. 1.7.0 is a new release, too new to be called stable, but it functions under most of our test conditions, yet we can not say it is a stable version. The only reason we are in v1's is that we released a simple version initially.
+Any version below **1.7.1** should be considered highly unstable. 1.7.1 is a new release, too new to be called stable, but it functions under most of our test conditions, yet we can not say it is a stable version. The only reason we are in v1's is that we released a simple version initially.
 
 This component is being tested on both React for Web and React Native (on iOS).
 
@@ -11,6 +11,12 @@ This component is being tested on both React for Web and React Native (on iOS).
 ***
 
 ## Change Log
+
+### 1.7.1
+Updated 2023-10-24
+
+**_Changed_**
+* Striped out security features as they were not working and were a mess. This has resulted in a less secure component, but one which works faster, and less inclined to have bugs.
 
 ### 1.7.0
 Updated 2023-10-23
