@@ -1,3 +1,10 @@
+# I don't recommed using my package, see discalimer below
+
+***
+**This package is redundant. It was created by me before I realised you could achive the same thing using reducers and use context within the react library. So I would recommend against using this package. Rather look at how to achieve this natively using [Reducer and Context](https://react.dev/learn/scaling-up-with-reducer-and-context)**
+***
+
+
 # god-data npm package
 
 
